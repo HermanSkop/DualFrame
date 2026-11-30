@@ -65,7 +65,7 @@ private struct NativeCameraPreviewView: UIViewRepresentable {
         view.videoPreviewLayer.session = session
         view.videoPreviewLayer.videoGravity = .resizeAspectFill
         if let connection = view.videoPreviewLayer.connection,
-           connection.isRotationAngleSupported(90.0) {
+           connection.isVideoRotationAngleSupported(90.0) {
             connection.videoRotationAngle = 90.0
         }
         return view

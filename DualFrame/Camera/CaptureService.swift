@@ -14,7 +14,7 @@ public final class CaptureService: NSObject, Sendable {
         isFrontCamera: Bool
     ) async throws -> Data {
         if let connection = photoOutput.connection(with: .video) {
-            if connection.isRotationAngleSupported(rotationAngle) {
+            if connection.isVideoRotationAngleSupported(rotationAngle) {
                 connection.videoRotationAngle = rotationAngle
             }
             if connection.isVideoMirroringSupported {
@@ -69,7 +69,7 @@ public final class CaptureService: NSObject, Sendable {
         onFinish: @escaping @Sendable (Result<URL, Error>) -> Void
     ) {
         if let connection = movieOutput.connection(with: .video) {
-            if connection.isRotationAngleSupported(rotationAngle) {
+            if connection.isVideoRotationAngleSupported(rotationAngle) {
                 connection.videoRotationAngle = rotationAngle
             }
             if connection.isVideoMirroringSupported {
